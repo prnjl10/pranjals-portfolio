@@ -344,7 +344,7 @@ h2{font-size:var(--h2)}h3{font-weight:600}
 #skills .face{position:relative;background:var(--s);padding:9vh var(--pad)}#sets{margin-top:clamp(28px,5vh,54px)}
 .sweep i{position:absolute;inset:0}.sweep i:nth-child(1){background:var(--p)}.sweep i:nth-child(2){background:var(--sw)}.sweep i:nth-child(3){background:var(--l)}
 /* same sheets as the top bar: opening, the back one leads and the page follows. closing, the page leaves first */
-.js #skills .sweep i,.js #skills .face{--d:calc((3 - var(--n))*.1s);transform:translate3d(101%,0,0);transition:transform .95s var(--ease) var(--d);will-change:transform}
+.js #skills .sweep i,.js #skills .face{--d:calc((3 - var(--n))*.1s);transform:translate3d(-101%,0,0);transition:transform .95s var(--ease) var(--d);will-change:transform}
 .js #skills.open .sweep i,.js #skills.open .face{--d:calc(var(--n)*.1s);transform:none}
 .sweep i:nth-child(1){--n:0}.sweep i:nth-child(2){--n:1}.sweep i:nth-child(3){--n:2}#skills .face{--n:3}
 @media(prefers-reduced-motion:reduce){.js #skills .sweep i,.js #skills .face{transform:none;transition:none}}
@@ -470,7 +470,7 @@ const spot = id => { const e = $(id); return id === '#contact' ? root.scrollHeig
 $$('#menu .big a').forEach(a => a.onclick = e => { e.preventDefault(); const id = a.getAttribute('href'); setMenu(false, () => { page.getAnimations().forEach(x => x.cancel()); toY(spot(id), true); page.style.transformOrigin = `50% ${scrollY + innerHeight/2}px`; }); });
 $('#home').onclick = async e => { e.preventDefault(); if (openId) leave(); if (menuOpen) setMenu(false, () => toY(0, true)); else toY(0); };
 
-// ---- skills: sweeps in from the right, sheet by sheet ----
+// ---- skills: sweeps in from the left, sheet by sheet ----
 const skills = $('#skills');
 
 // ---- projects: scroll position alone moves the cards ----
@@ -592,8 +592,8 @@ const sizes = new ResizeObserver(measure); sizes.observe(document.body); addEven
 const RUST = '#b5431c', GOLD = '#e2a32e', BONE = '#f1e8da', INK = '#071d21', PETROL = '#0d3f47';
 const art = $('#art'); let live = [];
 const drawArt = () => {
-  const w = art.clientWidth, h = art.clientHeight, sm = innerWidth <= 800, n = sm ? 4 : 3, rows = sm ? 3 : 4, right = sm ? 18 : innerWidth*.04; if (!w) return;
-  const t = Math.min((w - right - (sm ? 18 : 0))/n, (h - (sm ? 76 : 100))/rows), x0 = w - right - t*n, y0 = sm ? 74 : (h - t*rows)/2 + 20, rx = t*.1, a = sm ? 1 : 0, b = sm ? 0 : 1; // a, b: first photo cell
+  const w = art.clientWidth, h = art.clientHeight, sm = innerWidth <= 800, n = sm ? 4 : 3, rows = sm ? 3 : 4, right = parseFloat(getComputedStyle(art.parentNode).paddingRight), head = sm ? 88 : 96, foot = sm ? 0 : 40; if (!w) return; // same edge as the top bar, clear of it by a visible gap
+  const t = Math.min((w - right - (sm ? right : 0))/n, (h - head - foot)/rows), x0 = w - right - t*n, y0 = sm ? head : head + (h - head - foot - t*rows)/2, rx = t*.1, a = sm ? 1 : 0, b = sm ? 0 : 1; // a, b: first photo cell
   const cell = (i, j, extra) => `<rect ${extra} x="${x0+i*t+1}" y="${y0+j*t+1}" width="${t-2}" height="${t-2}" rx="${rx}"/>`, isPhoto = (i, j) => i >= a && i < a+2 && j >= b && j < b+2;
   let clip = '', o = ''; for (let j = 0; j < rows; j++) for (let i = 0; i < n; i++) if (isPhoto(i, j)) clip += cell(i, j, ''); else o += cell(i, j, `class="sq" fill="${(i+j) % 3 ? (i*2+j) % 4 ? BONE : GOLD : RUST}"`);
   art.setAttribute('viewBox', `0 0 ${w} ${h}`);
