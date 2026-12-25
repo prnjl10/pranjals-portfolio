@@ -110,7 +110,7 @@ h1{font-size:clamp(46px,8vw,132px);line-height:1;letter-spacing:-.04em;font-weig
 <section id="top">
   <svg id="art" aria-hidden="true"></svg>
   <div>
-    <h1>I build & verify silicon designs</h1>
+    <h1>I design &amp; verify silicon</h1>
     <div id="lede">
       <p><strong> Hi, I’m Pranjal Trivedi</strong>, MS in Electrical and Computer Engineering, UC Davis, 2026. Looking for Design Verification, RTL and FPGA roles.</p>
       <a class="go" href="mailto:prtrivedi@ucdavis.edu">Get In Touch</a>
@@ -120,22 +120,22 @@ h1{font-size:clamp(46px,8vw,132px);line-height:1;letter-spacing:-.04em;font-weig
 
 <style>
 #skills{background:var(--deep);color:var(--mist);padding:9vh var(--pad) 5vh}
-#words{font-size:clamp(42px,5.9vw,112px);line-height:1.06;letter-spacing:-.022em;font-weight:400;max-width:13.4em;margin-top:clamp(20px,3.5vh,40px)}
-.js #words span{display:inline-block;opacity:0;will-change:opacity}
 #sets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px clamp(24px,3.4vw,60px);margin-top:clamp(26px,5vh,54px)}
 #sets dt{color:var(--beige);padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid #f1e8da55}
 #sets dd{line-height:1.6}
-@media(max-width:800px){#sets{grid-template-columns:repeat(2,minmax(0,1fr))}#words{font-size:clamp(38px,11vw,72px)}}
+@media(max-width:800px){#sets{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <section id="skills">
-  <h2><span class="soft">Skills</span></h2>
-  <p id="words" aria-hidden="true">SystemVerilog, UVM, Verilog, VHDL, PyUVM, Assertions, AXI4-Lite, AXI-Stream, Avalon-MM, RISC-V, Zynq, STM32, Vivado, HLS, Python, C++, Tcl, MATLAB</p>
+  <div class="sweep" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="face">
+  <h2>Skills</h2>
   <dl id="sets">
     <div><dt>Languages</dt><dd>SystemVerilog, Verilog, VHDL, C and C++, Python, Tcl</dd></div>
     <div><dt>Verification</dt><dd>UVM, PyUVM, assertions, constrained random, functional coverage, register models</dd></div>
-    <div><dt>Protocols</dt><dd>AXI4-Lite, AXI-Stream, Avalon-MM, UART, Ethernet, NASDAQ ITCH</dd></div>
-    <div><dt>Platforms and lab</dt><dd>Zynq, Intel DE10-Lite, STM32, Vivado and HLS, oscilloscope, logic analyzer</dd></div>
+    <div><dt>Protocols</dt><dd><span class="nb">AXI4-Lite</span>, <span class="nb">AXI-Stream</span>, <span class="nb">Avalon-MM</span>, UART, Ethernet, NASDAQ ITCH</dd></div>
+    <div><dt>Platforms and lab</dt><dd>Zynq, Intel <span class="nb">DE10-Lite</span>, STM32, Vivado and HLS, oscilloscope, logic analyzer</dd></div>
   </dl>
+  </div>
 </section>
 
 <style>
@@ -313,7 +313,7 @@ th,td{padding:12px 14px 12px 0;border-bottom:1px solid var(--line);vertical-alig
   --head:"Syne";--body:"Syne";--hw:700;--ls:-.042em;--h1:clamp(48px,7.7vw,130px);--h2:clamp(36px,4.6vw,72px);--wd:clamp(40px,5.7vw,106px);--frame:20px;--cellr:16px;--big:16px;--pill:9px}
 
 body{font-family:var(--body),system-ui,sans-serif}
-h1,h2,#words,#menu .big a,.nextp{font-family:var(--head),system-ui,sans-serif!important;font-weight:var(--hw)!important;letter-spacing:var(--ls)!important}
+h1,h2,#menu .big a,.nextp{font-family:var(--head),system-ui,sans-serif!important;font-weight:var(--hw)!important;letter-spacing:var(--ls)!important}
 h2{font-size:var(--h2)}h3{font-weight:600}
 
 #page{background:var(--l)}html{background:var(--s)}
@@ -340,7 +340,15 @@ h2{font-size:var(--h2)}h3{font-weight:600}
 
 @media(max-width:800px){#art{width:100%;height:42svh}#top>div:last-child{width:100%}#top{min-height:640px}}
 .go{background:var(--btn);color:var(--onbtn);border-radius:var(--pill);font-weight:600}
-#skills{background:var(--s);color:var(--os)}#words{color:var(--sw);font-size:var(--wd)}#sets dt{color:var(--sw);font-weight:600;border-color:color-mix(in srgb,var(--os) 30%,transparent)}
+#skills{position:relative;overflow:hidden;padding:0;background:var(--h);color:var(--os)}
+#skills .face{position:relative;background:var(--s);padding:9vh var(--pad)}#sets{margin-top:clamp(28px,5vh,54px)}
+.sweep i{position:absolute;inset:0}.sweep i:nth-child(1){background:var(--p)}.sweep i:nth-child(2){background:var(--sw)}.sweep i:nth-child(3){background:var(--l)}
+/* same sheets as the top bar: opening, the back one leads and the page follows. closing, the page leaves first */
+.js #skills .sweep i,.js #skills .face{--d:calc((3 - var(--n))*.1s);transform:translate3d(101%,0,0);transition:transform .95s var(--ease) var(--d);will-change:transform}
+.js #skills.open .sweep i,.js #skills.open .face{--d:calc(var(--n)*.1s);transform:none}
+.sweep i:nth-child(1){--n:0}.sweep i:nth-child(2){--n:1}.sweep i:nth-child(3){--n:2}#skills .face{--n:3}
+@media(prefers-reduced-motion:reduce){.js #skills .sweep i,.js #skills .face{transform:none;transition:none}}
+#sets dt{color:var(--sw);font-weight:600;border-color:color-mix(in srgb,var(--os) 30%,transparent)}
 #work{background:var(--p);color:var(--op)}.frame{border-radius:var(--frame);background:var(--k)}.card,.card p{color:var(--op)}
 .peek{background:var(--chip);color:var(--onchip);border-radius:var(--pill)}.peek i{background:var(--hot);color:var(--onhot);border-radius:5px}
 #more,#background{background:var(--l);color:var(--ol)}#jobs li{border-color:color-mix(in srgb,var(--ol) 28%,transparent)}#jobs time{color:var(--ol)}
@@ -367,11 +375,10 @@ h2{font-size:var(--h2)}h3{font-weight:600}
 :root{--h1:clamp(48px,7.7vw,130px);--h2:clamp(36px,4.9vw,84px);--wd:var(--h2);--t:clamp(21px,1.75vw,27px);--fs:17px;--hw:500;--ls:-.03em}
 @media(max-width:800px){:root{--fs:16px}}
 body{font-size:var(--fs);line-height:1.45;font-variant-numeric:lining-nums}
-h2,.txt h2,#words,#menu .big a,.nextp{font-size:var(--h2)!important;line-height:1.06!important}#menu .big a{font-size:min(var(--h2),9vh)!important;line-height:1.2!important}
+h2,.txt h2,#menu .big a,.nextp{font-size:var(--h2)!important;line-height:1.06!important}#menu .big a{font-size:min(var(--h2),9vh)!important;line-height:1.2!important}
 h1{line-height:1;max-width:4.9em!important}
 h3,#jobs h3{font-family:var(--head),system-ui,sans-serif;font-size:var(--t);font-weight:var(--hw);letter-spacing:-.015em;line-height:1.2}
 p,dd,dt,td,th,li,time,small,caption,code,.go,.note,#lede p,.cols>div:first-child,#contact ul a,#contact small,.nextp small,table{font-size:var(--fs)!important;line-height:1.45!important;letter-spacing:0}
-#words{font-size:var(--h2)!important;line-height:1.06!important;letter-spacing:var(--ls)}
 code,pre,#names,#wave text{font-variant-numeric:lining-nums tabular-nums!important;font-family:var(--body),system-ui,sans-serif!important;font-stretch:100%!important}
 .go,b,strong,th,dt,dd b,caption,#home,#lede strong,#sets dt,.facts dd,.bars b,.odd td,code{font-weight:500!important}td,dd,p,small,time,.facts dt{font-weight:400}
 </style>
@@ -463,10 +470,8 @@ const spot = id => { const e = $(id); return id === '#contact' ? root.scrollHeig
 $$('#menu .big a').forEach(a => a.onclick = e => { e.preventDefault(); const id = a.getAttribute('href'); setMenu(false, () => { page.getAnimations().forEach(x => x.cancel()); toY(spot(id), true); page.style.transformOrigin = `50% ${scrollY + innerHeight/2}px`; }); });
 $('#home').onclick = async e => { e.preventDefault(); if (openId) leave(); if (menuOpen) setMenu(false, () => toY(0, true)); else toY(0); };
 
-// ---- skills: a small lit window travels through the list ----
-const wordsEl = $('#words'), full = wordsEl.textContent;
-if (!calm) wordsEl.innerHTML = full.trim().split(/(?<=,)\s+/).map(w => `<span>${w}</span>`).join(' ');
-const words = [...wordsEl.children].map(el => ({el}));
+// ---- skills: sweeps in from the right, sheet by sheet ----
+const skills = $('#skills');
 
 // ---- projects: scroll position alone moves the cards ----
 const run = $('#run'), rail = $('#rail');
@@ -559,7 +564,7 @@ const measure = () => {
   cards.forEach(c => { c.el.style.width = cw+'px'; c.frame.style.height = ch+'px'; c.cap.style.height = ''; });
   const cap = Math.ceil(Math.max(...cards.map(c => c.cap.offsetHeight))); cards.forEach(c => c.cap.style.height = cap+'px'); y1 = Math.max(y0, vh - ch - cap - 20);
   if (page.getAnimations().length) return;
-  m = {kit: top(wordsEl), kitH: wordsEl.offsetHeight, run: top(run), runH: run.offsetHeight, cells: cells.map(c => top(c.el) + c.el.offsetHeight/2)}; 
+  m = {kit: top(skills), run: top(run), runH: run.offsetHeight, cells: cells.map(c => top(c.el) + c.el.offsetHeight/2)}; 
 };
 const place = () => {
   const x0 = xa + (xb-xa)*pos/last1, n = Math.round(pos);
@@ -574,12 +579,8 @@ const frame = t => {
   const y = scrollY, k = 1 - Math.exp(-dt*.0062);
   fold(); if (t - looked > 80) { looked = t; tint(); }
   if (openId || menuOpen && !busy) return;
-  if (!calm && y > m.kit - vh*1.1 && y < m.kit + m.kitH + vh*.2) {
-    // brightness ramps straight up to one word and straight down again, about 36% per word.
-    // the lit word starts low on the screen and drifts upward as the list scrolls
-    const from = m.kit - vh*.84, to = m.kit + m.kitH - vh*.28, p = (y - from)/(to - from)*(words.length + 1.5) - 1.5;
-    words.forEach((w, i) => { w.el.style.opacity = clamp(1 - Math.abs(i - p)/2.75).toFixed(3); });
-  }
+  // opens once a quarter of the screen shows it, folds away again on the way back up
+  const peek = (y + vh - m.kit)/vh; if (peek > .26) skills.classList.add('open'); else if (peek < .16) skills.classList.remove('open');
   if (y > m.run - vh*1.2 && y < m.run + m.runH) { const goal = clamp(((y - m.run)/(m.runH - vh) - HOLD)/(1 - 2*HOLD))*last1; pos += (goal-pos)*(calm ? 1 : k); place(); }
   if (touch) { const mid = y + vh*.5; let b = null, bd = vh*.24; m.cells?.forEach((c, i) => { const d = Math.abs(c-mid); if (d < bd) { bd = d; b = cells[i]; } }); light(b); }
   cells.forEach(c => { if (c === lit || c.until > t) glow(c, calm ? 0 : t); });
